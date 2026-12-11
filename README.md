@@ -56,3 +56,13 @@ previous PostgreSQL major release, back it up and plan a PostgreSQL major
 upgrade (for example, by dumping from the old server and restoring into a
 new PostgreSQL 19 cluster) before switching images. Do not delete the old
 volume or expect the new image to upgrade it in place.
+
+### Publishing a release image
+
+After merging, push a version tag matching the Gradle project version (for
+example, `v1.1` for `version = "1.1"`). GitHub Actions runs the server
+tests and builds on native Linux ARM64 and x86-64 runners. Once both
+builds succeed, it publishes one multi-architecture tag,
+`ghcr.io/<owner>/recipeserver:1.1`, using the repository's GitHub Actions token. On the upstream repo the image is
+`ghcr.io/liadnac/recipeserver:1.1`. Branch pushes and pull requests do not
+publish, and the workflow does not update Kubernetes.
