@@ -44,3 +44,15 @@ If the server starts successfully, you'll see the following output:
 2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
 ```
 
+
+### Toolchain and database
+
+Use JDK 25 (LTS) and the checked-in Gradle wrapper. CI and the container
+build use the same Java major version. Run `./gradlew build buildFatJar`
+to test and package the server.
+
+Compose pins PostgreSQL 19.0. If `./tmp/db` already contains data from a
+previous PostgreSQL major release, back it up and plan a PostgreSQL major
+upgrade (for example, by dumping from the old server and restoring into a
+new PostgreSQL 19 cluster) before switching images. Do not delete the old
+volume or expect the new image to upgrade it in place.
